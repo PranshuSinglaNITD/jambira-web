@@ -7,7 +7,7 @@ import { BRAND_INFO, getWhatsAppUrl } from "@/config/brand";
 
 export default function DealershipBanner() {
   return (
-    <section className="bg-[#03130F] px-5 py-20 md:px-8">
+    <section className="bg-[#F3FAF7] px-4 py-14 transition-colors duration-300 sm:px-6 sm:py-20 lg:px-8 dark:bg-[#03130F]">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}

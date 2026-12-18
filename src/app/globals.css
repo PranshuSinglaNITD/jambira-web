@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-display: var(--font-bricolage);
   --font-sans: var(--font-jakarta);
@@ -11,14 +13,14 @@
 }
 
 html {
-  background-color: #03130f;
-  color: #f8fafc;
   scroll-behavior: auto;
+  overflow-x: clip;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-jakarta), sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @keyframes marquee {
@@ -45,10 +47,17 @@ body {
     transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-14px) rotate(1.5deg);
+    transform: translateY(-12px) rotate(1.2deg);
   }
 }
 
 .animate-float {
   animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float {
+    animation: none;
+  }
 }
