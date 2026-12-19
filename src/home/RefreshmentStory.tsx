@@ -29,33 +29,33 @@ const PILLARS = [
 
 export default function RefreshmentStory() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#F3FAF7] via-[#E5F4EE] to-[#F3FAF7] py-16 transition-colors duration-300 sm:py-24 dark:from-[#03130F] dark:via-[#052922] dark:to-[#03130F]">
+    <section className="relative overflow-hidden bg-[var(--bg-alt)] py-16 transition-colors duration-300 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7 }}
-          className="lg:col-span-5"
+          className="flex justify-center lg:col-span-5"
         >
-          <div className="relative mx-auto aspect-[3/4] max-w-md overflow-hidden rounded-[2rem] border border-[#00473E]/15 shadow-2xl lg:max-w-none dark:border-white/15">
+          <div className="w-full max-w-[380px] overflow-hidden rounded-[2rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-2xl">
             <Image
               src="/images/summer-promo.jpg"
               alt="JAMBIRA refreshing summer drink promotion"
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover object-top"
+              width={900}
+              height={1200}
+              className="block h-auto w-full"
             />
           </div>
         </motion.div>
 
         <div className="lg:col-span-7">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#D97706] dark:text-[#FFC107]">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--accent-text)]">
             Why Everyone Picks JAMBIRA™
           </span>
-          <h2 className="mt-3 font-display text-3xl font-extrabold text-[#00473E] sm:text-5xl dark:text-white">
+          <h2 className="mt-3 font-display text-3xl font-extrabold text-[var(--text-main)] sm:text-5xl">
             Crafted for Instant{" "}
-            <span className="text-[#D97706] dark:text-[#FFC107]">Summer Relief.</span>
+            <span className="text-[var(--accent-text)]">Summer Relief.</span>
           </h2>
 
           <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5">
@@ -68,15 +68,15 @@ export default function RefreshmentStory() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className="rounded-2xl border border-[#00473E]/10 bg-white/85 p-5 shadow-sm backdrop-blur-sm transition hover:border-[#00473E]/30 sm:p-6 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-[#FFC107]/40"
+                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-sm transition hover:-translate-y-0.5 sm:p-6"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#00473E] text-[#FFC107] sm:h-12 sm:w-12 dark:bg-[#FFC107]/15">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#00473E] text-[#FFC107] sm:h-12 sm:w-12">
                     <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
-                  <h3 className="mt-4 font-display text-base font-bold text-[#00473E] sm:text-lg dark:text-white">
+                  <h3 className="mt-4 font-display text-base font-bold text-[var(--text-main)] sm:text-lg">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#052922]/75 dark:text-white/65">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
                     {item.desc}
                   </p>
                 </motion.div>

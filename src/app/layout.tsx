@@ -44,7 +44,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${bricolage.variable} ${jakarta.variable}`}
     >
-      <body className="bg-[#F3FAF7] text-[#052922] antialiased transition-colors duration-300 selection:bg-[#FFC107] selection:text-[#00473E] dark:bg-[#03130F] dark:text-white">
+      <body className="bg-[var(--bg-main)] text-[var(--text-main)] antialiased selection:bg-[#FFC107] selection:text-[#00473E]">
         <ThemeProvider>
           <SmoothScroll>
             <Navbar />
