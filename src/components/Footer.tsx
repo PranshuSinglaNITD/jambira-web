@@ -10,9 +10,9 @@ export default function Footer() {
         <div className="md:col-span-2">
           <JambiraLogo className="h-12 w-auto" showSubtext />
           <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
-            Har Sip Mein Tazaagi! Authentic 180ml chilled glass-bottle flavoured sodas
-            crafted in Punjab for everyday refreshment, family gatherings, and celebrations.
-          </p>
+  Har Sip Mein Tazaagi! Authentic chilled Mojitos, chatpata Masala Sodas, and fruity
+  Refreshers crafted in Punjab for pure everyday refreshment.
+</p>
           <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 font-semibold text-[var(--accent-emerald)]">
               <ShieldCheck className="h-3.5 w-3.5" />

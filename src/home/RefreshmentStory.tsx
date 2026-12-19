@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { Snowflake, Sparkles, Award, GlassWater } from "lucide-react";
+import PopPhotoCard from "@/components/PopPhotoCard";
 
 const PILLARS = [
   {
@@ -31,23 +31,18 @@ export default function RefreshmentStory() {
   return (
     <section className="relative overflow-hidden bg-[var(--bg-alt)] py-16 transition-colors duration-300 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.7 }}
-          className="flex justify-center lg:col-span-5"
-        >
-          <div className="w-full max-w-[380px] overflow-hidden rounded-[2rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-2xl">
-            <Image
-              src="/images/summer-promo.jpg"
-              alt="JAMBIRA refreshing summer drink promotion"
-              width={900}
-              height={1200}
-              className="block h-auto w-full"
-            />
-          </div>
-        </motion.div>
+        <div className="flex justify-center lg:col-span-5">
+          <PopPhotoCard
+            src="/images/summer-promo.jpg"
+            alt="JAMBIRA refreshing summer drink promotion"
+            width={900}
+            height={1200}
+            accentColor="#38BDF8"
+            badge="Summer Essential"
+            tiltDirection="right"
+            maxWidthClass="max-w-[360px]"
+          />
+        </div>
 
         <div className="lg:col-span-7">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--accent-text)]">
@@ -64,11 +59,11 @@ export default function RefreshmentStory() {
               return (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-sm transition hover:-translate-y-0.5 sm:p-6"
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.45, delay: idx * 0.07 }}
+                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:p-6"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#00473E] text-[#FFC107] sm:h-12 sm:w-12">
                     <Icon className="h-5 w-5 sm:h-6 sm:w-6" />

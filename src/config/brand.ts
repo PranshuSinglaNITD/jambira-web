@@ -1,12 +1,20 @@
+export type FlavorCategory = "Mojito" | "Masala Soda" | "Refreshers";
+
 export interface FlavorItem {
   slug: string;
   name: string;
+  category: FlavorCategory;
   tagline: string;
   accent: string;
-  glow: string;
-  bgGradient: string;
-  badge: string;
   notes: string;
+}
+
+export interface SocialReel {
+  id: string;
+  title: string;
+  subtitle: string;
+  views: string;
+  url: string;
 }
 
 export const BRAND_INFO = {
@@ -27,106 +35,301 @@ export const BRAND_INFO = {
   },
 };
 
+export const FLAVOR_CATEGORIES: {
+  id: FlavorCategory;
+  label: string;
+  subtitle: string;
+  accent: string;
+}[] = [
+  {
+    id: "Mojito",
+    label: "Mojito",
+    subtitle: "Crisp minty & fruity mocktail-style fizz",
+    accent: "#22C55E",
+  },
+  {
+    id: "Masala Soda",
+    label: "Masala Soda",
+    subtitle: "Chatpata desi spice meets sharp chilled sparkle",
+    accent: "#F59E0B",
+  },
+  {
+    id: "Refreshers",
+    label: "Refreshers",
+    subtitle: "Fresh. Fruity. Feel Alive — pure flavour refreshment",
+    accent: "#06B6D4",
+  },
+];
+
 export const FLAVORS: FlavorItem[] = [
+  // ================= MOJITO (9) =================
   {
     slug: "mint-mojito",
     name: "Mint Mojito",
-    tagline: "Crisp garden mint meets icy sparkling fizz",
+    category: "Mojito",
+    tagline: "Crisp garden mint with icy sparkling lime",
     accent: "#22C55E",
-    glow: "rgba(34, 197, 94, 0.45)",
-    bgGradient: "from-[#022C22] via-[#064E3B] to-[#021C16]",
-    badge: "Bestseller",
-    notes: "Cool Mint • Zesty Lime • Crushed Ice Feel",
+    notes: "Cool Mint • Zesty Lime • High Fizz",
   },
   {
-    slug: "green-apple",
-    name: "Green Apple",
-    tagline: "Tangy orchard crunch in every chilled sip",
-    accent: "#84CC16",
-    glow: "rgba(132, 204, 22, 0.45)",
-    bgGradient: "from-[#1A2E05] via-[#365314] to-[#0F1A04]",
-    badge: "Tangy Hit",
-    notes: "Crisp Apple • Tart Finish • High Fizz",
-  },
-  {
-    slug: "pineapple",
-    name: "Pineapple",
-    tagline: "Golden tropical sweetness with a bold sparkle",
+    slug: "lemon-mojito",
+    name: "Lemon Mojito",
+    category: "Mojito",
+    tagline: "Bright tangy lemon balanced with refreshing coolness",
     accent: "#EAB308",
-    glow: "rgba(234, 179, 8, 0.45)",
-    bgGradient: "from-[#2E2105] via-[#713F12] to-[#1A1303]",
-    badge: "Summer Classic",
-    notes: "Juicy Pineapple • Sweet Citrus • Bright Aroma",
+    notes: "Fresh Lemon • Mint Hint • Crisp Chill",
   },
   {
-    slug: "strawberry",
-    name: "Strawberry",
-    tagline: "Ruby-red berry burst crafted for instant joy",
-    accent: "#F43F5E",
-    glow: "rgba(244, 63, 94, 0.45)",
-    bgGradient: "from-[#3B0816] via-[#881337] to-[#1F040C]",
-    badge: "Crowd Favorite",
-    notes: "Ripe Berry • Smooth Sweetness • Playful Fizz",
-  },
-  {
-    slug: "black-currant",
-    name: "Black Currant",
-    tagline: "Deep velvety berry punch with an electric zing",
-    accent: "#A855F7",
-    glow: "rgba(168, 85, 247, 0.45)",
-    bgGradient: "from-[#24093B] via-[#581C87] to-[#140522]",
-    badge: "Rich & Bold",
-    notes: "Dark Currant • Tangy Twist • Chilled Finish",
-  },
-  {
-    slug: "orange",
-    name: "Orange",
-    tagline: "Sun-kissed citrus rush made for scorching afternoons",
-    accent: "#F97316",
-    glow: "rgba(249, 115, 22, 0.45)",
-    bgGradient: "from-[#331405] via-[#9A3412] to-[#1C0B03]",
-    badge: "All-Time Classic",
-    notes: "Zesty Orange • Juicy Burst • Refreshing Pop",
-  },
-  {
-    slug: "cola",
-    name: "Cola",
-    tagline: "Classic dark fizz with an unmistakable nostalgic kick",
-    accent: "#D97706",
-    glow: "rgba(217, 119, 6, 0.45)",
-    bgGradient: "from-[#1F120A] via-[#451A03] to-[#120A05]",
-    badge: "Desi Swag",
-    notes: "Caramel Spice • Sharp Carbonation • Chilled Bite",
-  },
-  {
-    slug: "peach",
-    name: "Peach",
-    tagline: "Silky smooth orchard peach with a light sparkling lift",
+    slug: "peach-mojito",
+    name: "Peach Mojito",
+    category: "Mojito",
+    tagline: "Smooth orchard peach lifted with sparkling mint",
     accent: "#FB7185",
-    glow: "rgba(251, 113, 133, 0.45)",
-    bgGradient: "from-[#381019] via-[#9F1239] to-[#1E080E]",
-    badge: "Smooth Sip",
-    notes: "Soft Peach • Floral Sweet • Gentle Fizz",
+    notes: "Sweet Peach • Smooth Fizz • Cooling Finish",
   },
   {
-    slug: "red-soda",
-    name: "Red Flavour",
-    tagline: "Vibrant party-style sweet fizz with a nostalgic punch",
+    slug: "strawberry-mojito",
+    name: "Strawberry Mojito",
+    category: "Mojito",
+    tagline: "Juicy ruby strawberry with a cool minty twist",
+    accent: "#F43F5E",
+    notes: "Ripe Berry • Minty Breeze • Ice Cold",
+  },
+  {
+    slug: "green-apple-mojito",
+    name: "Green Apple Mojito",
+    category: "Mojito",
+    tagline: "Tangy green apple crunch with sparkling zest",
+    accent: "#84CC16",
+    notes: "Tart Apple • Cool Mint • Crisp Sparkle",
+  },
+  {
+    slug: "watermelon-mojito",
+    name: "Watermelon Mojito",
+    category: "Mojito",
+    tagline: "Juicy summer watermelon paired with cool fizz",
     accent: "#EF4444",
-    glow: "rgba(239, 68, 68, 0.45)",
-    bgGradient: "from-[#380808] via-[#991B1B] to-[#1C0404]",
-    badge: "Street Icon",
-    notes: "Sweet Berry Blend • Bold Red • Ice Cold",
+    notes: "Sweet Melon • Refreshing Chill • Light Fizz",
   },
   {
-    slug: "clear-lemon",
-    name: "Clear Flavour",
-    tagline: "Crystal-clear lime-lemon fizz for pure instant cooling",
-    accent: "#38BDF8",
-    glow: "rgba(56, 189, 248, 0.45)",
-    bgGradient: "from-[#082032] via-[#075985] to-[#04121D]",
-    badge: "Zero Heaviness",
-    notes: "Crisp Lemon • Ultra Clean • Maximum Fizz",
+    slug: "paan-mojito",
+    name: "Paan Mojito",
+    category: "Mojito",
+    tagline: "Aromatic sweet paan crafted into an icy modern cooler",
+    accent: "#10B981",
+    notes: "Betel Leaf • Sweet Gulkand Hint • Bold Twist",
+  },
+  {
+    slug: "pineapple-mojito",
+    name: "Pineapple Mojito",
+    category: "Mojito",
+    tagline: "Golden tropical pineapple with sparkling mint notes",
+    accent: "#FACC15",
+    notes: "Juicy Pineapple • Citrus Zing • Cool Finish",
+  },
+  {
+    slug: "mosambi-mojito",
+    name: "Mosambi Mojito",
+    category: "Mojito",
+    tagline: "Sweet lime freshness topped with crisp carbonation",
+    accent: "#A3E635",
+    notes: "Sweet Lime • Light Citrus • Instant Relief",
+  },
+
+  // ================= MASALA SODA (9) =================
+  {
+    slug: "lemon-masala",
+    name: "Lemon Masala",
+    category: "Masala Soda",
+    tagline: "Classic tangy nimbu soda with a chatpata spice kick",
+    accent: "#EAB308",
+    notes: "Zesty Lemon • Desi Masala • Sharp Fizz",
+  },
+  {
+    slug: "orange-masala",
+    name: "Orange Masala",
+    category: "Masala Soda",
+    tagline: "Sweet citrus orange spiced up for bold desi refreshment",
+    accent: "#F97316",
+    notes: "Juicy Orange • Tangy Spice • Chilled Punch",
+  },
+  {
+    slug: "shikanji-mint-masala",
+    name: "Shikanji Mint Masala",
+    category: "Masala Soda",
+    tagline: "Traditional street-style shikanji with fresh mint & spice",
+    accent: "#22C55E",
+    notes: "Classic Shikanji • Cool Mint • Chatpata Salt",
+  },
+  {
+    slug: "pineapple-masala",
+    name: "Pineapple Masala",
+    category: "Masala Soda",
+    tagline: "Tropical sweet pineapple with a savoury masala zing",
+    accent: "#FACC15",
+    notes: "Sweet Pineapple • Spiced Tang • High Fizz",
+  },
+  {
+    slug: "cola-masala",
+    name: "Cola Masala",
+    category: "Masala Soda",
+    tagline: "Bold dark cola elevated with signature Indian masala",
+    accent: "#D97706",
+    notes: "Classic Cola • Chatpata Spice • Strong Sparkle",
+  },
+  {
+    slug: "green-apple-masala",
+    name: "Green Apple Masala",
+    category: "Masala Soda",
+    tagline: "Tart green apple meets lip-smacking masala fizz",
+    accent: "#84CC16",
+    notes: "Crisp Apple • Tangy Masala • Chilled Bite",
+  },
+  {
+    slug: "jambira-imli-masala",
+    name: "Jambira Imli Masala",
+    category: "Masala Soda",
+    tagline: "Signature khatta-meetha tamarind soda with sparkling spice",
+    accent: "#B45309",
+    notes: "Tangy Imli • Signature Spice • Desi Favourite",
+  },
+  {
+    slug: "green-mango-masala",
+    name: "Green Mango Masala",
+    category: "Masala Soda",
+    tagline: "Kaccha aam summer nostalgia with a punchy masala finish",
+    accent: "#65A30D",
+    notes: "Raw Mango • Chatpata Kick • Summer Hit",
+  },
+  {
+    slug: "mosambi-masala",
+    name: "Mosambi Masala",
+    category: "Masala Soda",
+    tagline: "Refreshing sweet lime boosted with chatpata masala",
+    accent: "#A3E635",
+    notes: "Sweet Lime • Spiced Zing • Cooling Fizz",
+  },
+
+  // ================= REFRESHERS (12) =================
+  {
+    slug: "lemon-fresh",
+    name: "Lemon Fresh",
+    category: "Refreshers",
+    tagline: "Pure crystal-crisp lemon refreshment for instant cooling",
+    accent: "#FDE047",
+    notes: "Pure Lemon • Clean Finish • Ultra Refreshing",
+  },
+  {
+    slug: "orange-fresh",
+    name: "Orange Fresh",
+    category: "Refreshers",
+    tagline: "Sun-kissed juicy orange burst in every chilled sip",
+    accent: "#FB923C",
+    notes: "Zesty Orange • Bright Citrus • Fruity Fizz",
+  },
+  {
+    slug: "blueberry-fresh",
+    name: "BlueBerry Fresh",
+    category: "Refreshers",
+    tagline: "Cool berry sweetness with a vibrant sparkling lift",
+    accent: "#3B82F6",
+    notes: "Rich Blueberry • Smooth Sweet • Icy Finish",
+  },
+  {
+    slug: "peach-fresh",
+    name: "Peach Fresh",
+    category: "Refreshers",
+    tagline: "Delicate velvety peach crafted for light fruit enjoyment",
+    accent: "#FDA4AF",
+    notes: "Soft Peach • Floral Sweet • Gentle Sparkle",
+  },
+  {
+    slug: "green-apple-fresh",
+    name: "Green Apple Fresh",
+    category: "Refreshers",
+    tagline: "Crisp orchard green apple with lively fruity sparkle",
+    accent: "#84CC16",
+    notes: "Orchard Apple • Sweet-Tart • Chilled Crisp",
+  },
+  {
+    slug: "watermelon-fresh",
+    name: "Watermelon Fresh",
+    category: "Refreshers",
+    tagline: "Cool red watermelon made for scorching afternoons",
+    accent: "#F87171",
+    notes: "Fresh Melon • Juicy Sweet • Summer Cooler",
+  },
+  {
+    slug: "pineapple-fresh",
+    name: "Pineapple Fresh",
+    category: "Refreshers",
+    tagline: "Bright golden pineapple with pure tropical sweetness",
+    accent: "#EAB308",
+    notes: "Ripe Pineapple • Sweet Tang • Golden Fizz",
+  },
+  {
+    slug: "pink-guava-fresh",
+    name: "Pink Guava Fresh",
+    category: "Refreshers",
+    tagline: "Luscious pink guava bursting with authentic fruity aroma",
+    accent: "#EC4899",
+    notes: "Pink Guava • Rich Fruit • Refreshing Sip",
+  },
+  {
+    slug: "strawberry-fresh",
+    name: "Strawberry Fresh",
+    category: "Refreshers",
+    tagline: "Sweet ruby strawberry crafted for effortless fun",
+    accent: "#F43F5E",
+    notes: "Sweet Berry • Vibrant Red • Chilled Joy",
+  },
+  {
+    slug: "green-mango-fresh",
+    name: "Green Mango Fresh",
+    category: "Refreshers",
+    tagline: "Tangy kaccha aam refresher packed with summer zing",
+    accent: "#4ADE80",
+    notes: "Raw Mango • Crisp Tang • Instant Chill",
+  },
+  {
+    slug: "mosambi-fresh",
+    name: "Mosambi Fresh",
+    category: "Refreshers",
+    tagline: "Light, soothing sweet lime flavour served ice cold",
+    accent: "#BEF264",
+    notes: "Sweet Lime • Smooth Citrus • Pure Refreshment",
+  },
+  {
+    slug: "kala-khatta-fresh",
+    name: "Kala Khatta Fresh",
+    category: "Refreshers",
+    tagline: "Nostalgic tangy-sweet kala khatta with a bold purple punch",
+    accent: "#A855F7",
+    notes: "Tangy Jamun • Sweet-Sour • Street Classic",
+  },
+];
+
+export const FACEBOOK_REELS: SocialReel[] = [
+  {
+    id: "reel-1",
+    title: "Fresh Chilled Pour",
+    subtitle: "Jambira Talwandi Bhai",
+    views: "193+ views",
+    url: "https://www.facebook.com/share/v/1FNAJjxbU7/",
+  },
+  {
+    id: "reel-2",
+    title: "Litchi Refresher Splash",
+    subtitle: "Jambira Talwandi Bhai",
+    views: "Watch Reel",
+    url: "https://www.facebook.com/share/r/1EZKFD7WDZ/",
+  },
+  {
+    id: "reel-3",
+    title: "Cool Fizzy Energy Mix",
+    subtitle: "Jambira Talwandi Bhai",
+    views: "289+ views",
+    url: "https://www.facebook.com/share/r/1KSNCfdVar/",
   },
 ];
 

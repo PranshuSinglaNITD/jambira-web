@@ -8,17 +8,17 @@
 }
 
 :root {
-  --bg-main: #f4faf7;
-  --bg-alt: #e7f4ee;
+  --bg-main: #ffffff;
+  --bg-alt: #f2fbf7;
   --bg-card: #ffffff;
-  --bg-nav: rgba(244, 250, 247, 0.92);
-  --bg-pill: #ffffff;
+  --bg-nav: rgba(255, 255, 255, 0.92);
+  --bg-pill: #eef8f3;
   --text-main: #042f28;
-  --text-muted: #29524a;
-  --text-subtle: #4b7068;
-  --accent-text: #b45309;
-  --accent-emerald: #047857;
-  --border-subtle: rgba(4, 47, 40, 0.14);
+  --text-muted: #2c554c;
+  --text-subtle: #567a72;
+  --accent-text: #d97706;
+  --accent-emerald: #059669;
+  --border-subtle: rgba(4, 47, 40, 0.12);
 }
 
 .dark {
@@ -65,7 +65,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  animation: marquee 55s linear infinite;
 }
 
 .animate-marquee:hover {

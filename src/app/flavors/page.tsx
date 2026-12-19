@@ -1,50 +1,51 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, ArrowUpRight, Snowflake } from "lucide-react";
-import { FLAVORS, BRAND_INFO, getWhatsAppUrl } from "@/config/brand";
+import { ArrowUpRight, Snowflake } from "lucide-react";
+import {
+  FLAVORS,
+  FLAVOR_CATEGORIES,
+  BRAND_INFO,
+  type FlavorCategory,
+} from "@/config/brand";
+import PageHeroBanner from "@/components/PageHeroBanner";
+import PopPhotoCard from "@/components/PopPhotoCard";
 
-const CATEGORIES = [
-  { id: "all", label: "All 10 Flavours" },
-  { id: "citrus", label: "Citrus & Fresh", slugs: ["mint-mojito", "green-apple", "pineapple", "orange", "clear-lemon"] },
-  { id: "berry", label: "Berry & Fruit", slugs: ["strawberry", "black-currant", "peach", "red-soda"] },
-  { id: "classic", label: "Classic Fizz", slugs: ["cola", "clear-lemon", "orange"] },
-];
+type FilterValue = "All" | FlavorCategory;
 
 export default function FlavorsPage() {
-  const [selectedCat, setSelectedCat] = useState("all");
+  const [selectedCat, setSelectedCat] = useState<FilterValue>("All");
 
-  const activeCategory = CATEGORIES.find((c) => c.id === selectedCat);
   const visibleFlavors =
-    selectedCat === "all" || !activeCategory?.slugs
+    selectedCat === "All"
       ? FLAVORS
-      : FLAVORS.filter((f) => activeCategory.slugs!.includes(f.slug));
+      : FLAVORS.filter((f) => f.category === selectedCat);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-main)] pt-28 pb-20 transition-colors duration-300">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="grid items-center gap-10 lg:grid-cols-12"
-        >
+    <div className="min-h-screen bg-[var(--bg-main)] pb-20 transition-colors duration-300">
+      <PageHeroBanner
+        badge="30 Official Flavours"
+        title="Fresh. Fruity."
+        highlight="Feel Alive!"
+        description="Explore the complete JAMBIRA™ menu across 9 Mojitos, 9 chatpata Masala Sodas, and 12 chilled Refreshers."
+      />
+
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        {/* Top Visual + Nutrition Info */}
+        <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent-text)]">
-              <Sparkles className="h-3.5 w-3.5" />
-              180ml Chilled Glass Range
-            </span>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight text-[var(--text-main)] sm:text-5xl lg:text-6xl">
-              Refresh Your Mood,{" "}
-              <span className="text-[var(--accent-emerald)]">Enjoy Every Sip.</span>
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--text-muted)]">
-              Explore the complete JAMBIRA™ collection crafted by {BRAND_INFO.companyName}—sealed
-              in 180ml glass bottles for crisp carbonation and instant summer cooling.
+            <h2 className="font-display text-3xl font-extrabold text-[var(--text-main)] sm:text-4xl">
+              Pure Flavour, Pure Refreshment
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+              Whether you crave a tangy <strong>Jambira Imli Masala</strong>, cool{" "}
+              <strong>Paan Mojito</strong>, or nostalgic{" "}
+              <strong>Kala Khatta Fresh</strong>—every drink by {BRAND_INFO.companyName}{" "}
+              is crafted to taste best ice cold.
             </p>
 
-            {/* Nutrition Strip */}
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {Object.entries(BRAND_INFO.nutritionPer100ml).map(([key, val]) => (
                 <div
@@ -61,143 +62,143 @@ export default function FlavorsPage() {
               ))}
             </div>
             <p className="mt-2 text-xs text-[var(--text-subtle)]">
-              Approx. per 100ml • Tastes best when served chilled.
+              Approx. per 100ml (180ml bottled range) • Tastes best when served chilled.
             </p>
           </div>
 
           <div className="flex justify-center lg:col-span-6">
-            <div className="w-full max-w-[380px] overflow-hidden rounded-[2rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-2xl">
-              <Image
-                src="/images/lineup-splash-6.jpg"
-                alt="JAMBIRA 6 exciting flavours splashing with ice"
-                width={720}
-                height={1280}
-                priority
-                className="block h-auto w-full"
-              />
-            </div>
+            <PopPhotoCard
+              src="/images/lineup-splash-6.jpg"
+              alt="JAMBIRA chilled flavoured soda bottles"
+              width={720}
+              height={1280}
+              accentColor="#38BDF8"
+              badge="Ice Splash Lineup"
+              tiltDirection="right"
+              maxWidthClass="max-w-[300px] sm:max-w-[350px]"
+            />
           </div>
-        </motion.div>
+        </div>
 
-        {/* Filter Tabs */}
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-2.5">
-          {CATEGORIES.map((cat) => {
+        {/* Category Filter Tabs */}
+        <div className="mt-14 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          <button
+            type="button"
+            onClick={() => setSelectedCat("All")}
+            className={`rounded-full px-4 py-2 text-xs font-extrabold transition-all sm:px-5 sm:py-2.5 sm:text-sm ${
+              selectedCat === "All"
+                ? "bg-[#00473E] text-[#FFC107] shadow-md dark:bg-[#FFC107] dark:text-[#00473E]"
+                : "border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-main)]"
+            }`}
+          >
+            All ({FLAVORS.length})
+          </button>
+
+          {FLAVOR_CATEGORIES.map((cat) => {
             const active = selectedCat === cat.id;
+            const count = FLAVORS.filter((f) => f.category === cat.id).length;
             return (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCat(cat.id)}
-                className={`rounded-full px-5 py-2.5 text-sm font-bold transition-all ${
+                className={`rounded-full px-4 py-2 text-xs font-extrabold transition-all sm:px-5 sm:py-2.5 sm:text-sm ${
                   active
                     ? "bg-[#00473E] text-[#FFC107] shadow-md dark:bg-[#FFC107] dark:text-[#00473E]"
                     : "border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-main)]"
                 }`}
               >
-                {cat.label}
+                {cat.label} ({count})
               </button>
             );
           })}
         </div>
 
-        {/* Animated Flavour Cards */}
-        <motion.div layout className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* 2-col Mobile / 3-col Desktop Flavour Cards */}
+        <motion.div
+          layout
+          className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3"
+        >
           <AnimatePresence mode="popLayout">
             {visibleFlavors.map((flavor) => (
               <motion.div
                 layout
                 key={flavor.slug}
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.25 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.2 }}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-xl sm:rounded-3xl sm:p-6"
               >
                 <div
-                  className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full opacity-20 blur-3xl transition-opacity group-hover:opacity-40"
+                  className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full opacity-20 blur-3xl transition-opacity group-hover:opacity-45"
                   style={{ backgroundColor: flavor.accent }}
                 />
 
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-black"
+                      className="rounded-full px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-black sm:px-3 sm:py-1 sm:text-[11px]"
                       style={{ backgroundColor: flavor.accent }}
                     >
-                      {flavor.badge}
+                      {flavor.category}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-subtle)]">
+                    <span className="hidden items-center gap-1 text-xs font-semibold text-[var(--text-subtle)] sm:inline-flex">
                       <Snowflake className="h-3.5 w-3.5" />
-                      180 ml
+                      Chilled
                     </span>
                   </div>
 
-                  <h2 className="mt-4 font-display text-2xl font-extrabold text-[var(--text-main)]">
+                  <h3 className="mt-3 font-display text-base font-extrabold text-[var(--text-main)] sm:mt-4 sm:text-2xl">
                     {flavor.name}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)] sm:mt-2 sm:text-sm">
                     {flavor.tagline}
-                  </p>
-                  <p className="mt-4 text-xs font-semibold text-[var(--accent-emerald)]">
-                    {flavor.notes}
                   </p>
                 </div>
 
-                <a
-                  href={getWhatsAppUrl(`Hi JAMBIRA team! I'd like to get chilled bottles of ${flavor.name} (180ml).`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-alt)] px-4 py-3 text-xs font-bold text-[var(--text-main)] transition group-hover:bg-[#00473E] group-hover:text-[#FFC107] dark:group-hover:bg-[#FFC107] dark:group-hover:text-[#00473E]"
-                >
-                  Ask Where to Buy / Order
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+                <p className="mt-4 border-t border-[var(--border-subtle)] pt-3 text-[10px] font-semibold text-[var(--accent-emerald)] sm:text-xs">
+                  {flavor.notes}
+                </p>
               </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>
 
-        {/* Second Uncropped Product Showcase */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-20 grid items-center gap-8 rounded-[2.5rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-lg sm:p-10 lg:grid-cols-12"
-        >
+        {/* Bottom Classic Bottles Visual Showcase (Pure Customer Copy) */}
+        <div className="mt-16 grid items-center gap-10 rounded-[2.2rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-lg sm:mt-20 sm:p-10 lg:grid-cols-12">
           <div className="flex justify-center lg:col-span-5">
-            <div className="w-full max-w-[340px] overflow-hidden rounded-3xl border border-[var(--border-subtle)]">
-              <Image
-                src="/images/lineup-classic-6.jpg"
-                alt="JAMBIRA classic glass bottles lineup"
-                width={800}
-                height={1200}
-                className="block h-auto w-full"
-              />
-            </div>
+            <PopPhotoCard
+              src="/images/lineup-classic-6.jpg"
+              alt="JAMBIRA 180ml glass bottles lineup"
+              width={800}
+              height={1200}
+              accentColor="#F97316"
+              badge="180ml Glass Pack"
+              tiltDirection="left"
+              maxWidthClass="max-w-[290px] sm:max-w-[320px]"
+            />
           </div>
           <div className="lg:col-span-7">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-text)]">
-              Weddings • Birthdays • Family Packs
+              Har Sip Mein Tazaagi
             </span>
             <h2 className="mt-3 font-display text-3xl font-extrabold text-[var(--text-main)] sm:text-4xl">
-              Mix & Match Your Favourite Flavours for Any Celebration.
+              Have a Favourite Flavour We Should Craft Next?
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-              Hosting a house party, birthday, or wedding? Build a custom mix across Red,
-              Cola, Peach, Orange, Strawberry, Mint Mojito, Green Apple, and Clear flavours
-              chilled and ready for your guests.
+              We love hearing from JAMBIRA™ fans. Drop your honest feedback or suggest a
+              new Mojito, Masala Soda, or Refresher flavour straight to our team.
             </p>
-            <a
-              href={getWhatsAppUrl("Hi JAMBIRA team! I want to order mixed-flavour crates for a celebration.")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/contact"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#00473E] px-7 py-3.5 text-sm font-extrabold text-[#FFC107] shadow-lg transition hover:scale-[1.02] dark:bg-[#FFC107] dark:text-[#00473E]"
             >
-              Order Mixed Party Pack
+              Share a Suggestion
               <ArrowUpRight className="h-4 w-4" />
-            </a>
+            </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );
