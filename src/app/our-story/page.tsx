@@ -15,13 +15,13 @@ const MILESTONES = [
   },
   {
     step: "02",
-    title: "Glass Over Ordinary Plastic",
-    desc: "We chose classic 180ml glass bottles because glass locks in sharper carbonation, keeps flavours pure, and chills faster.",
+    title: "Glass & Food-Grade Plastic",
+    desc: "Served in classic 180ml glass bottles and safe, food-grade plastic packaging—engineered to lock in crisp fizz, protect purity, and chill fast.",
   },
   {
     step: "03",
-    title: "10 Vibrant Crowd-Pleasers",
-    desc: "From crisp Mint Mojito and Green Apple to nostalgic Cola, Orange, and Black Currant—every flavour is tuned for bold summer satisfaction.",
+    title: "30 Bold Crowd-Pleasers",
+    desc: "Spanning refreshing Mojitos, chatpata Masala Sodas, and fruity Refreshers—every recipe is tuned for instant summer satisfaction.",
   },
   {
     step: "04",

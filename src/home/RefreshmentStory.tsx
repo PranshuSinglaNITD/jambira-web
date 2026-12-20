@@ -7,8 +7,8 @@ import PopPhotoCard from "@/components/PopPhotoCard";
 const PILLARS = [
   {
     icon: GlassWater,
-    title: "180ml Chilled Glass Bottle",
-    desc: "Glass preserves carbonation sharper and stays colder longer than ordinary plastic bottles.",
+    title: "Glass & Food-Grade Safe Packs",
+    desc: "Hygienic 180ml glass bottles and certified food-grade plastic packaging keep every flavour pure, sealed, and sharply carbonated.",
   },
   {
     icon: Snowflake,

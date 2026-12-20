@@ -3,7 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Snowflake } from "lucide-react";
+import {
+  ArrowUpRight,
+  Snowflake,
+  Flame,
+  Sparkles,
+  Star,
+  Shuffle,
+} from "lucide-react";
 import {
   FLAVORS,
   FLAVOR_CATEGORIES,
@@ -15,13 +22,89 @@ import PopPhotoCard from "@/components/PopPhotoCard";
 
 type FilterValue = "All" | FlavorCategory;
 
+const CRAVING_MODES = [
+  {
+    id: "icy",
+    label: "Icy & Minty",
+    vibe: "Cooling chill",
+    icon: Snowflake,
+    accent: "#22C55E",
+    slugs: [
+      "mint-mojito",
+      "lemon-mojito",
+      "watermelon-mojito",
+      "shikanji-mint-masala",
+    ],
+  },
+  {
+    id: "chatpata",
+    label: "Chatpata & Tangy",
+    vibe: "Spiced punch",
+    icon: Flame,
+    accent: "#F59E0B",
+    slugs: [
+      "jambira-imli-masala",
+      "green-mango-masala",
+      "lemon-masala",
+      "cola-masala",
+      "green-apple-masala",
+    ],
+  },
+  {
+    id: "fruity",
+    label: "Sweet & Fruity",
+    vibe: "Juicy burst",
+    icon: Sparkles,
+    accent: "#EC4899",
+    slugs: [
+      "blueberry-fresh",
+      "pink-guava-fresh",
+      "strawberry-mojito",
+      "peach-fresh",
+      "pineapple-fresh",
+    ],
+  },
+  {
+    id: "desi",
+    label: "Desi Nostalgia",
+    vibe: "Street classic",
+    icon: Star,
+    accent: "#A855F7",
+    slugs: [
+      "paan-mojito",
+      "kala-khatta-fresh",
+      "green-mango-fresh",
+      "orange-masala",
+      "mosambi-masala",
+    ],
+  },
+] as const;
+
 export default function FlavorsPage() {
   const [selectedCat, setSelectedCat] = useState<FilterValue>("All");
+  const [activeCravingId, setActiveCravingId] = useState<string>("icy");
+  const [pickIndex, setPickIndex] = useState(0);
 
   const visibleFlavors =
     selectedCat === "All"
       ? FLAVORS
       : FLAVORS.filter((f) => f.category === selectedCat);
+
+  const activeCraving =
+    CRAVING_MODES.find((c) => c.id === activeCravingId) || CRAVING_MODES[0];
+  const currentSlug =
+    activeCraving.slugs[pickIndex % activeCraving.slugs.length];
+  const recommendedFlavor =
+    FLAVORS.find((f) => f.slug === currentSlug) || FLAVORS[0];
+
+  const handleSelectCraving = (id: string) => {
+    if (id === activeCravingId) {
+      setPickIndex((prev) => prev + 1);
+    } else {
+      setActiveCravingId(id);
+      setPickIndex(0);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[var(--bg-main)] pb-20 transition-colors duration-300">
@@ -32,8 +115,8 @@ export default function FlavorsPage() {
         description="Explore the complete JAMBIRA™ menu across 9 Mojitos, 9 chatpata Masala Sodas, and 12 chilled Refreshers."
       />
 
-      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
-        {/* Top Visual + Nutrition Info */}
+      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+        {/* Top Visual + Interactive Craving Picker (Replaces Nutrition Boxes) */}
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 className="font-display text-3xl font-extrabold text-[var(--text-main)] sm:text-4xl">
@@ -42,28 +125,92 @@ export default function FlavorsPage() {
             <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
               Whether you crave a tangy <strong>Jambira Imli Masala</strong>, cool{" "}
               <strong>Paan Mojito</strong>, or nostalgic{" "}
-              <strong>Kala Khatta Fresh</strong>—every drink by {BRAND_INFO.companyName}{" "}
-              is crafted to taste best ice cold.
+              <strong>Kala Khatta Fresh</strong>—every drink by{" "}
+              {BRAND_INFO.companyName} is crafted to taste best ice cold.
             </p>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {Object.entries(BRAND_INFO.nutritionPer100ml).map(([key, val]) => (
-                <div
-                  key={key}
-                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 text-center shadow-sm"
+            {/* Interactive Craving Picker */}
+            <div className="mt-6">
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-subtle)]">
+                Can&apos;t decide? Tap your craving:
+              </p>
+
+              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {CRAVING_MODES.map((mode) => {
+                  const Icon = mode.icon;
+                  const isActive = mode.id === activeCravingId;
+                  return (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      onClick={() => handleSelectCraving(mode.id)}
+                      className={`group flex flex-col items-start rounded-2xl border p-3.5 text-left transition-all active:scale-[0.98] ${
+                        isActive
+                          ? "border-[#FFC107] bg-[#00473E] text-white shadow-md dark:bg-[#FFC107] dark:text-[#00473E]"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-main)] hover:-translate-y-0.5 hover:border-[#FFC107]/50"
+                      }`}
+                    >
+                      <Icon
+                        className="h-4 w-4 shrink-0"
+                        style={{ color: isActive ? "currentColor" : mode.accent }}
+                      />
+                      <span className="mt-2 font-display text-xs font-extrabold leading-tight sm:text-sm">
+                        {mode.label}
+                      </span>
+                      <span
+                        className={`mt-0.5 text-[10px] font-medium ${
+                          isActive
+                            ? "opacity-80"
+                            : "text-[var(--text-subtle)]"
+                        }`}
+                      >
+                        {mode.vibe}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Instant Pick Output Bar */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={recommendedFlavor.slug}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2 }}
+                  className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-sm"
                 >
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-subtle)]">
-                    {key}
-                  </p>
-                  <p className="mt-1 font-display text-base font-extrabold text-[var(--accent-text)]">
-                    {val}
-                  </p>
-                </div>
-              ))}
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: recommendedFlavor.accent }}
+                      />
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-text)]">
+                        Try This Next • {recommendedFlavor.category}
+                      </span>
+                    </div>
+                    <p className="mt-1 font-display text-lg font-extrabold text-[var(--text-main)]">
+                      {recommendedFlavor.name}
+                    </p>
+                    <p className="text-xs text-[var(--text-muted)]">
+                      {recommendedFlavor.tagline}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setPickIndex((prev) => prev + 1)}
+                    aria-label="Shuffle another drink recommendation"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-alt)] px-3 py-2 text-xs font-bold text-[var(--text-main)] transition active:scale-95 hover:border-[#FFC107]"
+                  >
+                    <Shuffle className="h-3.5 w-3.5 text-[var(--accent-text)]" />
+                    Another
+                  </button>
+                </motion.div>
+              </AnimatePresence>
             </div>
-            <p className="mt-2 text-xs text-[var(--text-subtle)]">
-              Approx. per 100ml (180ml bottled range) • Tastes best when served chilled.
-            </p>
           </div>
 
           <div className="flex justify-center lg:col-span-6">
@@ -165,7 +312,7 @@ export default function FlavorsPage() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Bottom Classic Bottles Visual Showcase (Pure Customer Copy) */}
+        {/* Bottom Classic Bottles Visual Showcase */}
         <div className="mt-16 grid items-center gap-10 rounded-[2.2rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-lg sm:mt-20 sm:p-10 lg:grid-cols-12">
           <div className="flex justify-center lg:col-span-5">
             <PopPhotoCard
