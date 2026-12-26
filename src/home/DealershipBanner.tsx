@@ -28,7 +28,7 @@ export default function DealershipBanner() {
             </h2>
             <p className="mt-4 max-w-2xl text-sm text-emerald-100/85 sm:text-base">
               Tried our Shikanji Mint Masala, Paan Mojito, or Kala Khatta Fresh? Tell us
-              your favourite JAMBIRA™ drink or suggest the next flavour you’d love to sip.
+              your favourite JAMBIRA drink or suggest the next flavour you’d love to sip.
             </p>
           </div>
 

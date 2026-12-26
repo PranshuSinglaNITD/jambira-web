@@ -1,6 +1,6 @@
-# JAMBIRA™ — Flavoured Soda Web Application
+# JAMBIRA — Flavoured Soda Web Application
 
-Official customer-facing brand website for **JAMBIRA™ Flavoured Soda** by **Aggarwal Soda Pvt. Ltd.** (Mudki, District Ferozepur, Punjab). Built with Next.js (App Router), TypeScript, Tailwind CSS v4, and Framer Motion for fast mobile browsing, smooth animations, and effortless flavour discovery.
+Official customer-facing brand website for **JAMBIRA Flavoured Soda** by **Aggarwal Soda Pvt. Ltd.** (Mudki, District Ferozepur, Punjab). Built with Next.js (App Router), TypeScript, Tailwind CSS v4, and Framer Motion for fast mobile browsing, smooth animations, and effortless flavour discovery.
 
 > **Har Sip Mein Tazaagi** — *Fresh. Fruity. Feel Alive!*
 
@@ -9,7 +9,7 @@ Official customer-facing brand website for **JAMBIRA™ Flavoured Soda** by **Ag
 ## Key Features
 
 * **Full-Width Storefront Hero:** Uncropped landscape storefront showcase with an adaptive bottom fade into the page theme, paired with an interactive carbonation bubble canvas (`FizzCanvas`) and 3D-tilt bottle spotlight.
-* **Custom Glowing Brand Emblem:** Transparent, scalable SVG recreation of the signature JAMBIRA™ J-glass neon mark (`JambiraLogo`).
+* **Custom Glowing Brand Emblem:** Transparent, scalable SVG recreation of the signature JAMBIRA J-glass neon mark (`JambiraLogo`).
 * **30 Official Flavours Across 3 Ranges:** Filterable catalog covering **Mojito (9)**, **Masala Soda (9)**, and **Refreshers (12)** served in 180ml glass bottles and food-grade plastic packaging.
 * **Interactive Craving Picker:** Helps undecided customers pick a drink across four moods (*Icy & Minty*, *Chatpata & Tangy*, *Sweet & Fruity*, *Desi Nostalgia*) with one-tap shuffling.
 * **Facebook Reels Showcase:** Dedicated landing-page video gallery featuring **Jambira Talwandi Bhai** reels with direct external launch links.

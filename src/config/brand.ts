@@ -14,7 +14,9 @@ export interface SocialReel {
   title: string;
   subtitle: string;
   views: string;
-  url: string;
+  url: string;        // Direct Facebook link ("Watch on Facebook" button)
+  videoSrc?: string;  // Recommended: local file e.g. "/videos/reel-1.mp4"
+  embedUrl?: string;  // Optional: resolved canonical URL e.g. "https://www.facebook.com/reel/123456789/"
 }
 
 export const BRAND_INFO = {
@@ -316,6 +318,10 @@ export const FACEBOOK_REELS: SocialReel[] = [
     subtitle: "Jambira Talwandi Bhai",
     views: "193+ views",
     url: "https://www.facebook.com/share/v/1FNAJjxbU7/",
+    // Uncomment once you add the MP4 to public/videos/ (recommended)
+    // videoSrc: "/videos/reel-1.mp4",
+    // Or paste the resolved facebook.com/reel/<id>/ URL here:
+    embedUrl: "https://www.facebook.com/share/v/1FNAJjxbU7/",
   },
   {
     id: "reel-2",
@@ -323,6 +329,8 @@ export const FACEBOOK_REELS: SocialReel[] = [
     subtitle: "Jambira Talwandi Bhai",
     views: "Watch Reel",
     url: "https://www.facebook.com/share/r/1EZKFD7WDZ/",
+    // videoSrc: "/videos/reel-2.mp4",
+    embedUrl: "https://www.facebook.com/share/r/1EZKFD7WDZ/",
   },
   {
     id: "reel-3",
@@ -330,6 +338,8 @@ export const FACEBOOK_REELS: SocialReel[] = [
     subtitle: "Jambira Talwandi Bhai",
     views: "289+ views",
     url: "https://www.facebook.com/share/r/1KSNCfdVar/",
+    // videoSrc: "/videos/reel-3.mp4",
+    embedUrl: "https://www.facebook.com/share/r/1KSNCfdVar/",
   },
 ];
 

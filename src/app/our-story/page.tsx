@@ -36,7 +36,7 @@ export default function OurStoryPage() {
       <PageHeroBanner
         badge="Family Craft • Modern Fizz"
         title="The Glowing Story Behind"
-        highlight="JAMBIRA™."
+        highlight="JAMBIRA."
         description="Bringing back the pure joy of popping open an ice-cold glass soda—crafted with modern hygiene, vibrant flavours, and honest Punjab hospitality."
       />
 
@@ -49,7 +49,7 @@ export default function OurStoryPage() {
             <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">
               Great drinks bring people together. At{" "}
               <strong className="text-[var(--text-main)]">{BRAND_INFO.companyName}</strong>,
-              every chilled bottle of JAMBIRA™ is designed to turn ordinary afternoons,
+              every chilled bottle of JAMBIRA is designed to turn ordinary afternoons,
               roadside stops, and family celebrations into instant moments of refreshment.
             </p>
 
@@ -116,7 +116,7 @@ export default function OurStoryPage() {
               Have a New Flavour Idea in Mind?
             </h3>
             <p className="mt-1 text-sm text-emerald-100/85">
-              Tell us what chilled flavour you want JAMBIRA™ to craft next.
+              Tell us what chilled flavour you want JAMBIRA to craft next.
             </p>
           </div>
           <Link

@@ -46,7 +46,7 @@ export default function RefreshmentStory() {
 
         <div className="lg:col-span-7">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--accent-text)]">
-            Why Everyone Picks JAMBIRA™
+            Why Everyone Picks JAMBIRA
           </span>
           <h2 className="mt-3 font-display text-3xl font-extrabold text-[var(--text-main)] sm:text-5xl">
             Crafted for Instant{" "}

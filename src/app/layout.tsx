@@ -5,7 +5,10 @@ import ThemeProvider from "@/components/ThemeProvider";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
+
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-bricolage",
@@ -19,7 +22,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "JAMBIRA™ Flavoured Soda | Har Sip Mein Tazaagi — Aggarwal Soda Pvt. Ltd.",
+  title: "JAMBIRA Flavoured Soda | Har Sip Mein Tazaagi — Aggarwal Soda Pvt. Ltd.",
   description:
     "Discover JAMBIRA 180ml chilled glass bottle flavoured sodas crafted by Aggarwal Soda Pvt. Ltd., Mudki (Ferozepur, Punjab). Explore 10+ refreshing flavours & dealership opportunities.",
 };
@@ -39,20 +42,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${bricolage.variable} ${jakarta.variable}`}
-    >
-      <body className="bg-[var(--bg-main)] text-[var(--text-main)] antialiased selection:bg-[#FFC107] selection:text-[#00473E]">
-        <ThemeProvider>
-          <SmoothScroll>
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-          </SmoothScroll>
-        </ThemeProvider>
-      </body>
-    </html>
-  );
+  <html
+    lang="en"
+    suppressHydrationWarning
+    className={`${bricolage.variable} ${jakarta.variable}`}
+  >
+    <body className="bg-[var(--bg-main)] text-[var(--text-main)] antialiased selection:bg-[#FFC107] selection:text-[#00473E]">
+      <ThemeProvider>
+        <SmoothScroll>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </SmoothScroll>
+      </ThemeProvider>
+    </body>
+    {process.env.NODE_ENV === "production" && gaId ? (
+      <GoogleAnalytics gaId={gaId} />
+    ) : null}
+  </html>
+);
 }

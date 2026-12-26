@@ -27,13 +27,13 @@ type Topic = (typeof TOPICS)[number];
 
 const PLACEHOLDERS: Record<Topic, string> = {
   "Flavour Suggestion":
-    "Tell us a new Mojito, Masala Soda, or Refresher flavour you'd love JAMBIRA™ to craft next...",
+    "Tell us a new Mojito, Masala Soda, or Refresher flavour you'd love JAMBIRA to craft next...",
   "Where to Buy":
-    "Share your city or area and we'll let you know where to grab chilled JAMBIRA™ near you...",
+    "Share your city or area and we'll let you know where to grab chilled JAMBIRA near you...",
   "Customer Feedback":
     "Tried our flavours? Tell us what you loved or what we can make even better...",
   "General Inquiry":
-    "Write your question or message directly to the JAMBIRA™ team...",
+    "Write your question or message directly to the JAMBIRA team...",
 };
 
 export default function ContactSection() {
@@ -67,11 +67,11 @@ export default function ContactSection() {
   };
 
   const buildWhatsAppMessage = () => {
-    const parts = [`Hi JAMBIRA™ team (${topic})`];
+    const parts = [`Hi JAMBIRA team (${topic})`];
     if (name.trim()) parts.push(`Name: ${name.trim()}`);
     if (city.trim()) parts.push(`City: ${city.trim()}`);
     parts.push(
-      message.trim() || "I would like to connect regarding JAMBIRA™ drinks."
+      message.trim() || "I would like to connect regarding JAMBIRA drinks."
     );
     return parts.join("\n");
   };
@@ -118,7 +118,7 @@ export default function ContactSection() {
           <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
             Reach out directly to our family team at{" "}
             <strong className="text-[var(--text-main)]">{BRAND_INFO.companyName}</strong>{" "}
-            Suggest a new Mojito, Masala Soda, or Refresher, ask where to find JAMBIRA™
+            Suggest a new Mojito, Masala Soda, or Refresher, ask where to find JAMBIRA
             near you, or share your experience.
           </p>
 

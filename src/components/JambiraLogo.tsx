@@ -140,7 +140,7 @@ export default function JambiraLogo({
       {showSubtext && (
         <div className="leading-none">
           <span className="font-display text-lg font-extrabold tracking-tight text-[#00473E] dark:text-white">
-            JAMBIRA<sup className="text-[10px] text-[#D97706] dark:text-[#FFC107]">™</sup>
+            JAMBIRA
           </span>
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#00473E]/65 dark:text-emerald-300/80">
             Aggarwal Soda

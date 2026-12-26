@@ -48,7 +48,7 @@ export default function FranchisePage() {
             </span>
             <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight text-[#00473E] sm:text-5xl dark:text-white">
               Grow Your Beverage Business with{" "}
-              <span className="text-[#D97706] dark:text-[#FFC107]">JAMBIRA™.</span>
+              <span className="text-[#D97706] dark:text-[#FFC107]">JAMBIRA.</span>
             </h1>
             <p className="mt-4 text-base leading-relaxed text-[#052922]/75 dark:text-white/75">
               We are appointing district distributors, stockists, and retail partners across

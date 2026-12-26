@@ -112,7 +112,7 @@ export default function FlavorsPage() {
         badge="30 Official Flavours"
         title="Fresh. Fruity."
         highlight="Feel Alive!"
-        description="Explore the complete JAMBIRA™ menu across 9 Mojitos, 9 chatpata Masala Sodas, and 12 chilled Refreshers."
+        description="Explore the complete JAMBIRA menu across 9 Mojitos, 9 chatpata Masala Sodas, and 12 chilled Refreshers."
       />
 
       <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
@@ -334,7 +334,7 @@ export default function FlavorsPage() {
               Have a Favourite Flavour We Should Craft Next?
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-              We love hearing from JAMBIRA™ fans. Drop your honest feedback or suggest a
+              We love hearing from JAMBIRA fans. Drop your honest feedback or suggest a
               new Mojito, Masala Soda, or Refresher flavour straight to our team.
             </p>
             <Link
