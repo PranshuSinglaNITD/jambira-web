@@ -31,8 +31,6 @@ export default function Footer() {
     `${BRAND_INFO.companyName} ${BRAND_INFO.address}`
   )}`;
 
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="relative overflow-x-clip border-t-2 border-[#FFC107]/40 bg-gradient-to-b from-[#043D48] to-[#02232A] text-cyan-100/85">
       {/* Subtle Ambient Gold Glow */}
@@ -184,9 +182,7 @@ export default function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/15 pt-6 text-center text-xs text-cyan-200/70 sm:flex-row sm:text-left">
-          <p>
-            © {currentYear} {BRAND_INFO.companyName} All rights reserved.
-          </p>
+          <p>© 2026 {BRAND_INFO.companyName} All rights reserved.</p>
           <p>Crafted in Mudki, District Ferozepur (Punjab)</p>
         </div>
       </div>
