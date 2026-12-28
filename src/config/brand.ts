@@ -346,3 +346,99 @@ export const FACEBOOK_REELS: SocialReel[] = [
 export function getWhatsAppUrl(message: string) {
   return `https://wa.me/${BRAND_INFO.phoneRaw}?text=${encodeURIComponent(message)}`;
 }
+
+export interface BusinessModel {
+  id: "cafe" | "cart" | "franchise";
+  name: string;
+  badge: string;
+  tagline: string;
+  image: string;
+  width: number;
+  height: number;
+  accent: string;
+  investment: string;
+  secondStatLabel: string;
+  secondStatValue: string;
+  payback: string;
+  disclaimer: string;
+  highlights: string[];
+  whatsappMessage: string;
+}
+
+export const BUSINESS_MODELS: BusinessModel[] = [
+  {
+    id: "cafe",
+    name: "JAMBIRA Cafe Model",
+    badge: "Flagship Compact Setup",
+    tagline:
+      "A modern takeaway and pick-up beverage bar built for markets, malls, colleges, and high-footfall streets.",
+    image: "/images/cafe-model.jpg",
+    width: 1200,
+    height: 1600,
+    accent: "#00A8B5",
+    investment: "₹1 – 2 Lakh",
+    secondStatLabel: "Daily Sales & ROI",
+    secondStatValue: "High Daily Sales",
+    payback: "30 Days* (1 Month)",
+    disclaimer:
+      "*Estimate only. Payback depends on model, sales, location, and expenses.",
+    highlights: [
+      "Affordable, easy-to-start compact takeaway & pick-up counter",
+      "Serve all 30 chilled Mojitos, Masala Sodas, and fruity Refreshers",
+      "Eye-catching aqua-teal & citrus-gold JAMBIRA branding that pulls walk-ins",
+      "Rapid break-even potential with steady recurring daily footfall",
+    ],
+    whatsappMessage:
+      "Hi Aggarwal Soda Pvt. Ltd.! I'm interested in the JAMBIRA Cafe Model (₹1–2 Lakh setup). Please share complete details.",
+  },
+  {
+    id: "cart",
+    name: "JAMBIRA Cart Model",
+    badge: "Small Investment",
+    tagline:
+      "Start your own mobile beverage business with a vibrant, ready-to-roll JAMBIRA soda & cooler cart.",
+    image: "/images/cart-model.jpg",
+    width: 1200,
+    height: 1600,
+    accent: "#F59E0B",
+    investment: "₹1.75 Lakh",
+    secondStatLabel: "Daily Target",
+    secondStatValue: "20 Crates / Day",
+    payback: "60 Days*",
+    disclaimer:
+      "*Estimate based on sales of 20 crates per day. Actual results may vary.",
+    highlights: [
+      "Low overhead with zero heavy shop-interior buildout",
+      "High visibility striped canopy & branded bottle display racks",
+      "Ideal for evening markets, parks, colleges, and busy chowks",
+      "Small investment with flexible placement in high-demand spots",
+    ],
+    whatsappMessage:
+      "Hi Aggarwal Soda Pvt. Ltd.! I want details about the JAMBIRA Cart Model (₹1.75 Lakh investment).",
+  },
+  {
+    id: "franchise",
+    name: "JAMBIRA Franchise Model",
+    badge: "With Pickup Vehicle",
+    tagline:
+      "Full-scale outlet plus a branded JAMBIRA pickup vehicle to serve retail counters and grow your territory.",
+    image: "/images/franchise-pickup.jpg",
+    width: 1200,
+    height: 1600,
+    accent: "#06B6D4",
+    investment: "₹8 Lakh",
+    secondStatLabel: "Daily Target",
+    secondStatValue: "30 Crates / Day",
+    payback: "165 Days*",
+    disclaimer:
+      "*Payback period is an estimate based on average sales of 30 crates per day. Actual results may vary with location, sales, and expenses.",
+    highlights: [
+      "Complete branded JAMBIRA flagship kiosk + branded pickup vehicle",
+      "Dual revenue stream: direct walk-in counter sales + local crate distribution",
+      "Built for entrepreneurs looking to scale across their city or town",
+      "Direct supply and support from Aggarwal Soda Pvt. Ltd., Mudki (PB)",
+    ],
+    whatsappMessage:
+      "Hi Aggarwal Soda Pvt. Ltd.! I want to inquire about the JAMBIRA Franchise Model with Pickup Vehicle (₹8 Lakh).",
+  },
+];

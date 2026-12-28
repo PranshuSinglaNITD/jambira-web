@@ -2,75 +2,101 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { FLAVORS, FLAVOR_CATEGORIES, type FlavorCategory } from "@/config/brand";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import {
+  FLAVORS,
+  FLAVOR_CATEGORIES,
+  type FlavorCategory,
+} from "@/config/brand";
 import PopPhotoCard from "@/components/PopPhotoCard";
 
 export default function LineupShowcase() {
-  const [activeCategory, setActiveCategory] = useState<FlavorCategory>("Mojito");
+  const [activeCategory, setActiveCategory] =
+    useState<FlavorCategory>("Mojito");
 
   const activeMeta = FLAVOR_CATEGORIES.find((c) => c.id === activeCategory)!;
-  const visibleFlavors = FLAVORS.filter((f) => f.category === activeCategory);
+  const categoryFlavors = FLAVORS.filter((f) => f.category === activeCategory);
+  // Show top 3 highlights + 1 dedicated "See All" CTA tile to keep homepage tight
+  const previewFlavors = categoryFlavors.slice(0, 3);
+  const remainingCount = Math.max(categoryFlavors.length - 3, 0);
 
   return (
-    <section className="relative bg-[var(--bg-main)] py-12 transition-colors duration-300 sm:py-20">
+    <section className="relative overflow-x-clip bg-[#F2FCFD] py-14 text-[#043640] sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--accent-text)]">
-              Thanda Thanda Mast Maza
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* LEFT: Copy & Direct CTA */}
+          <div className="min-w-0 lg:col-span-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#065A69]/15 bg-white px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#008B99] shadow-xs">
+              <Sparkles className="h-3.5 w-3.5 text-[#D97706]" />
+              Sip Freshness, Feel the Joy
             </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight text-[var(--text-main)] sm:text-5xl">
+
+            <h2 className="mt-4 font-display text-3xl font-extrabold leading-tight text-[#043640] sm:text-5xl">
               Three Signature Ranges. <br />
-              <span className="text-[var(--accent-emerald)]">
-                30 Chilled Flavours.
-              </span>
+              <span className="text-[#008C9E]">30 Chilled Flavours.</span>
             </h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-              Pick your vibe—cool minty <strong>Mojitos</strong>, chatpata desi{" "}
-              <strong>Masala Sodas</strong>, or pure fruity <strong>Refreshers</strong>.
-              Every flavour is built to deliver crisp, instant summer relief.
+
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#1B5965] sm:text-base">
+              Pick your vibe—cool minty{" "}
+              <strong className="text-[#043640]">Mojitos</strong>, chatpata desi{" "}
+              <strong className="text-[#043640]">Masala Sodas</strong>, or pure
+              fruity <strong className="text-[#043640]">Refreshers</strong>.
+              Crafted for crisp, instant refreshment in every sip.
             </p>
-            <Link
-              href="/flavors"
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-6 py-3 text-sm font-bold text-[var(--text-main)] shadow-sm transition hover:bg-[#00473E] hover:text-[#FFC107] sm:mt-7 dark:hover:bg-[#FFC107] dark:hover:text-[#00473E]"
-            >
-              View Complete Flavour Menu
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
+              <Link
+                href="/flavors"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#043640] px-6 py-3.5 text-sm font-extrabold text-[#FFC107] shadow-lg transition hover:scale-[1.02] hover:bg-[#065A69]"
+              >
+                Explore Full 30-Flavour Menu
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
           </div>
 
+          {/* RIGHT: Official Aqua Pedestal Lineup Photo */}
           <div className="flex justify-center lg:col-span-6">
             <PopPhotoCard
-              src="/images/lineup-wood-6.jpg"
-              alt="JAMBIRA Flavoured Soda chilled glass bottle lineup"
-              width={720}
-              height={1280}
-              accentColor="#22C55E"
-              badge="Chilled Lineup"
+              src="/images/lineup-pedestal.jpg"
+              alt="JAMBIRA 180ml chilled flavoured soda bottle lineup"
+              width={1080}
+              height={1440}
+              accentColor="#00A8B5"
+              badge="180ml Chilled Range"
+              captionTitle="30 Official JAMBIRA Flavours"
+              captionSub="Tap poster to zoom"
               tiltDirection="left"
               maxWidthClass="max-w-[300px] sm:max-w-[350px]"
             />
           </div>
         </div>
 
-        {/* Interactive Category Switcher (Mojito / Masala Soda / Refreshers) */}
+        {/* Interactive Range Switcher (Compact 4-Tile Strip) */}
         <div className="mt-14">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div
+              role="tablist"
+              aria-label="JAMBIRA Flavour Ranges"
+              className="flex flex-wrap gap-2"
+            >
               {FLAVOR_CATEGORIES.map((cat) => {
                 const isActive = cat.id === activeCategory;
-                const count = FLAVORS.filter((f) => f.category === cat.id).length;
+                const count = FLAVORS.filter(
+                  (f) => f.category === cat.id
+                ).length;
                 return (
                   <button
                     key={cat.id}
                     type="button"
+                    role="tab"
+                    aria-selected={isActive}
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`rounded-full px-4 py-2 text-xs font-extrabold transition-all sm:px-5 sm:py-2.5 sm:text-sm ${
+                    className={`rounded-full px-4 py-2 text-xs font-extrabold transition-all active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-sm ${
                       isActive
-                        ? "bg-[#00473E] text-[#FFC107] shadow-md dark:bg-[#FFC107] dark:text-[#00473E]"
-                        : "border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-main)] hover:opacity-85"
+                        ? "bg-[#043640] text-[#FFC107] shadow-md"
+                        : "border border-[#065A69]/15 bg-white text-[#043640] hover:border-[#00A8B5]"
                     }`}
                   >
                     {cat.label} ({count})
@@ -78,45 +104,83 @@ export default function LineupShowcase() {
                 );
               })}
             </div>
-            <p className="text-xs font-medium text-[var(--text-subtle)] sm:text-sm">
+
+            <p className="text-xs font-semibold text-[#487E89] sm:text-sm">
               {activeMeta.subtitle}
             </p>
           </div>
 
-          {/* 2-Column Mobile / 3-Column Tablet / 4-Column Desktop Grid */}
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {visibleFlavors.map((flavor) => (
-              <motion.div
-                key={flavor.slug}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-5"
-              >
-                <div
-                  className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-45"
-                  style={{ backgroundColor: flavor.accent }}
-                />
-                <div>
-                  <span
-                    className="inline-block rounded-full px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-black sm:text-[10px]"
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCategory}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22 }}
+              className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {previewFlavors.map((flavor) => (
+                <Link
+                  key={flavor.slug}
+                  href={`/flavors?cat=${encodeURIComponent(flavor.category)}`}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#065A69]/12 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00A8B5] hover:shadow-lg"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-45"
                     style={{ backgroundColor: flavor.accent }}
-                  >
-                    {flavor.category}
+                  />
+
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#043640]"
+                        style={{ backgroundColor: flavor.accent }}
+                      >
+                        {flavor.category}
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-[#487E89] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#008C9E]" />
+                    </div>
+
+                    <h3 className="mt-3 font-display text-lg font-extrabold text-[#043640]">
+                      {flavor.name}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#1B5965]">
+                      {flavor.tagline}
+                    </p>
+                  </div>
+
+                  <p className="mt-4 border-t border-[#065A69]/10 pt-3 text-[11px] font-semibold text-[#008B99]">
+                    {flavor.notes}
+                  </p>
+                </Link>
+              ))}
+
+              {/* 4th Card: High-Contrast Funnel Tile into Filtered /flavors */}
+              <Link
+                href={`/flavors?cat=${encodeURIComponent(activeCategory)}`}
+                className="group flex flex-col justify-between rounded-2xl border border-[#FFC107]/50 bg-gradient-to-br from-[#044D5A] to-[#008C9E] p-5 text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-[#FFC107] px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#043640]">
+                    +{remainingCount} More {activeMeta.label}
                   </span>
-                  <h3 className="mt-2.5 font-display text-base font-extrabold text-[var(--text-main)] sm:text-lg">
-                    {flavor.name}
+                  <h3 className="mt-3 font-display text-xl font-extrabold text-white">
+                    See All {categoryFlavors.length} {activeMeta.label}
                   </h3>
-                  <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)] sm:text-xs">
-                    {flavor.tagline}
+                  <p className="mt-1.5 text-xs leading-relaxed text-cyan-50/90">
+                    Browse tasting notes or try the interactive Craving Picker
+                    on our full menu page.
                   </p>
                 </div>
-                <p className="mt-3 border-t border-[var(--border-subtle)] pt-2.5 text-[10px] font-medium text-[var(--text-subtle)] sm:text-[11px]">
-                  {flavor.notes}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+
+                <div className="mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-[#FFC107]">
+                  Open {activeMeta.label} Menu
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </div>
+              </Link>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

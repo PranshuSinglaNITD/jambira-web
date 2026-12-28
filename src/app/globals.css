@@ -1,54 +1,40 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme inline {
   --font-display: var(--font-bricolage);
   --font-sans: var(--font-jakarta);
 }
 
 :root {
-  --bg-main: #ffffff;
-  --bg-alt: #f2fbf7;
+  --bg-main: #f2fcfd;
+  --bg-alt: #e3f7fa;
   --bg-card: #ffffff;
-  --bg-nav: rgba(255, 255, 255, 0.92);
-  --bg-pill: #eef8f3;
-  --text-main: #042f28;
-  --text-muted: #2c554c;
-  --text-subtle: #567a72;
-  --accent-text: #d97706;
-  --accent-emerald: #059669;
-  --border-subtle: rgba(4, 47, 40, 0.12);
-}
+  --bg-cream: #fffdf2;
+  --bg-nav: rgba(4, 61, 72, 0.94);
+  --bg-pill: #dff5f8;
 
-.dark {
-  --bg-main: #03130f;
-  --bg-alt: #061c16;
-  --bg-card: #08231c;
-  --bg-nav: rgba(3, 19, 15, 0.9);
-  --bg-pill: rgba(255, 255, 255, 0.07);
-  --text-main: #f8fafc;
-  --text-muted: #cbd5e1;
-  --text-subtle: #94a3b8;
-  --accent-text: #ffc107;
-  --accent-emerald: #34d399;
-  --border-subtle: rgba(255, 255, 255, 0.14);
+  --text-main: #043640;
+  --text-muted: #1b5965;
+  --text-subtle: #487e89;
+  --accent-text: #b45309;
+  --accent-gold: #ffc107;
+  --accent-emerald: #008c9e;
+  --border-subtle: rgba(6, 90, 105, 0.16);
 }
 
 @layer base {
   html {
-    background-color: var(--bg-main);
+    background-color: #03343e;
     color: var(--text-main);
     scroll-behavior: auto;
     overflow-x: clip;
   }
 
   body {
-    background-color: var(--bg-main);
+    background-color: #03343e;
     color: var(--text-main);
     overflow-x: clip;
     font-family: var(--font-jakarta), sans-serif;
-    transition: background-color 0.25s ease, color 0.25s ease;
     -webkit-tap-highlight-color: transparent;
   }
 }
